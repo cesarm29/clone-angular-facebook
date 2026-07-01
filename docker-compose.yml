@@ -1,0 +1,26 @@
+version: '3.8'
+services:
+  postgres:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: fb_db
+      POSTGRES_USER: fb_user
+      POSTGRES_PASSWORD: fb_pass
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  app:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "3011:3011"
+    environment:
+      DATABASE_URL: postgres://fb_user:fb_pass@postgres:5432/fb_db
+    depends_on:
+      - postgres
+
+volumes:
+  pgdata:
